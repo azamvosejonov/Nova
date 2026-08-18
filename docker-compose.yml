@@ -1,0 +1,66 @@
+# NOVA — local stack.
+#
+#   docker compose up --build
+#   → http://localhost:5173
+#
+# The ports are not arbitrary. Your Google OAuth client registers
+# http://127.0.0.1:8000/... as the redirect URI and http://localhost:5173 as an
+# authorised origin, so these two must stay as they are or Google will refuse
+# the sign-in.
+#
+# Nothing sensitive is built into the images: the OAuth client and your AWS
+# credentials are mounted read-only at runtime.
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: nova-backend
+    restart: unless-stopped
+    env_file: .env
+    # Run as the host user who owns the mounted files. That lets the OAuth
+    # client keep mode 600 — readable by you, and by nothing else — instead of
+    # being loosened so a container user can read it.
+    user: "${NOVA_UID:-1000}:${NOVA_GID:-1000}"
+    environment:
+      # Inside the container these paths are fixed, whatever .env says.
+      NOVA_SQLITE_PATH: /app/data/nova.db
+      NOVA_GOOGLE_CLIENT_FILE: /app/secrets/google_client.json
+      NOVA_CORS_ORIGINS: http://localhost:5173,http://127.0.0.1:5173
+      # HOME drives boto3's credential discovery. Overriding the container user
+      # leaves it unset, so point it at a directory we control.
+      HOME: /app
+      AWS_CONFIG_FILE: /app/.aws/config
+      AWS_SHARED_CREDENTIALS_FILE: /app/.aws/credentials
+    ports:
+      # Must stay 8000: Google redirects the browser straight here.
+      - "127.0.0.1:8000:8000"
+    volumes:
+      # NOVA's memory. A bind mount so it is owned by you on the host and
+      # survives `docker compose down -v`.
+      - ./data:/app/data
+      # Read-only, and never copied into the image.
+      - ./secrets:/app/secrets:ro
+      # Bedrock credentials. Optional — without them NOVA runs its local
+      # reasoner and says so in the UI.
+      - ${HOME}/.aws:/app/.aws:ro
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8000/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    container_name: nova-frontend
+    restart: unless-stopped
+    ports:
+      # Must stay 5173: registered with Google as an authorised origin.
+      - "127.0.0.1:5173:5173"
+    depends_on:
+      backend:
+        condition: service_healthy

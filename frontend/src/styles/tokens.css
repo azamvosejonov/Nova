@@ -1,0 +1,164 @@
+/* NOVA — design tokens.
+ *
+ * One source for every colour, size and duration in the product. A component
+ * that needs a value it can't find here is a signal that the system is missing
+ * something, not an invitation to hardcode.
+ *
+ * Dark is the primary experience. Light is a faithful inversion, not an
+ * afterthought — the same roles, the same contrast intent.
+ */
+
+:root {
+  /* -- Surfaces ---------------------------------------------------------
+   * Four levels, used to build hierarchy without drawing a border around
+   * everything: page → raised → elevated → overlay.
+   */
+  --bg: #0b0c0e;
+  --surface: #111316;
+  --elevated: #16181c;
+  --overlay: #1b1e23;
+  --border: #24272c;
+  --border-strong: #33373e;
+
+  /* -- Text: three weights of voice ------------------------------------ */
+  --text: #f5f5f2;
+  --text-2: #a4a7ae;
+  --text-3: #6f737b;
+
+  /* -- Accent -----------------------------------------------------------
+   * Used sparingly and on purpose: active nav, NOVA's pulse, the one primary
+   * action per view. If a screen has two accent-filled buttons, one is wrong.
+   */
+  --accent: #d7ff64;
+  --accent-ink: #14170c;      /* text on accent — never white */
+  --accent-dim: rgba(215, 255, 100, 0.14);
+  --accent-line: rgba(215, 255, 100, 0.32);
+
+  /* -- Semantic, deliberately restrained -------------------------------- */
+  --warn: #e8b366;
+  --warn-dim: rgba(232, 179, 102, 0.12);
+  --danger: #e8827c;
+  --danger-dim: rgba(232, 130, 124, 0.12);
+  --info: #8fb3ff;
+  --info-dim: rgba(143, 179, 255, 0.12);
+  --positive: #7fd39b;
+  --positive-dim: rgba(127, 211, 155, 0.12);
+
+  /* -- Type ------------------------------------------------------------- */
+  --font: "Inter Variable", Inter, ui-sans-serif, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", "Noto Sans", sans-serif;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+
+  --text-display: 2.25rem;   /* 36 — page title */
+  --text-title: 1.375rem;    /* 22 — section heading */
+  --text-lead: 1.0625rem;    /* 17 — card title */
+  --text-body: 0.9375rem;    /* 15 — body */
+  --text-sm: 0.875rem;       /* 14 — secondary body */
+  --text-meta: 0.8125rem;    /* 13 — metadata */
+  --text-micro: 0.75rem;     /* 12 — labels */
+
+  --leading-tight: 1.2;
+  --leading-snug: 1.4;
+  --leading-normal: 1.6;
+
+  /* -- Space: 4px base --------------------------------------------------- */
+  --s1: 0.25rem;   /*  4 */
+  --s2: 0.5rem;    /*  8 */
+  --s3: 0.75rem;   /* 12 */
+  --s4: 1rem;      /* 16 */
+  --s5: 1.5rem;    /* 24 */
+  --s6: 2rem;      /* 32 */
+  --s7: 2.5rem;    /* 40 */
+  --s8: 3rem;      /* 48 */
+  --s9: 4rem;      /* 64 */
+
+  /* -- Shape -------------------------------------------------------------- */
+  --r-sm: 8px;
+  --r-md: 10px;
+  --r-lg: 14px;
+  --r-xl: 18px;
+  --r-pill: 999px;
+
+  /* -- Depth --------------------------------------------------------------
+   * Dark UIs get depth from lighter surfaces, not heavy shadows.
+   */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.32);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.36);
+  --shadow-lg: 0 24px 64px -16px rgba(0, 0, 0, 0.6);
+
+  /* -- Motion: informative, never decorative ------------------------------ */
+  --fast: 120ms;
+  --base: 180ms;
+  --slow: 260ms;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  /* -- Layout -------------------------------------------------------------- */
+  --sidebar: 252px;
+  --content-max: 1200px;
+  --reading-max: 720px;
+  --drawer: 520px;
+  --tap: 44px;             /* minimum comfortable touch target */
+}
+
+/* Light theme — same roles, inverted. Opt in with data-theme="light", or by
+ * system preference when the user has not chosen. */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #fbfaf8;
+    --surface: #ffffff;
+    --elevated: #f5f4f0;
+    --overlay: #ffffff;
+    --border: #e6e3dc;
+    --border-strong: #d2cec4;
+
+    --text: #16171a;
+    --text-2: #55585f;
+    --text-3: #83878f;
+
+    /* The accent is a dark-UI colour; on light it needs weight behind it. */
+    --accent: #5b7a12;
+    --accent-ink: #ffffff;
+    --accent-dim: rgba(91, 122, 18, 0.1);
+    --accent-line: rgba(91, 122, 18, 0.28);
+
+    --warn: #9a5b12;
+    --warn-dim: rgba(154, 91, 18, 0.1);
+    --danger: #a63a35;
+    --danger-dim: rgba(166, 58, 53, 0.09);
+    --info: #2f5bd0;
+    --info-dim: rgba(47, 91, 208, 0.09);
+    --positive: #2b6b48;
+    --positive-dim: rgba(43, 107, 72, 0.1);
+
+    --shadow-sm: 0 1px 2px rgba(20, 20, 25, 0.05);
+    --shadow-md: 0 4px 16px rgba(20, 20, 25, 0.07);
+    --shadow-lg: 0 24px 64px -16px rgba(20, 20, 25, 0.18);
+  }
+}
+
+:root[data-theme="light"] {
+  --bg: #fbfaf8;
+  --surface: #ffffff;
+  --elevated: #f5f4f0;
+  --overlay: #ffffff;
+  --border: #e6e3dc;
+  --border-strong: #d2cec4;
+  --text: #16171a;
+  --text-2: #55585f;
+  --text-3: #83878f;
+  --accent: #5b7a12;
+  --accent-ink: #ffffff;
+  --accent-dim: rgba(91, 122, 18, 0.1);
+  --accent-line: rgba(91, 122, 18, 0.28);
+  --warn: #9a5b12;
+  --warn-dim: rgba(154, 91, 18, 0.1);
+  --danger: #a63a35;
+  --danger-dim: rgba(166, 58, 53, 0.09);
+  --info: #2f5bd0;
+  --info-dim: rgba(47, 91, 208, 0.09);
+  --positive: #2b6b48;
+  --positive-dim: rgba(43, 107, 72, 0.1);
+  --shadow-sm: 0 1px 2px rgba(20, 20, 25, 0.05);
+  --shadow-md: 0 4px 16px rgba(20, 20, 25, 0.07);
+  --shadow-lg: 0 24px 64px -16px rgba(20, 20, 25, 0.18);
+}

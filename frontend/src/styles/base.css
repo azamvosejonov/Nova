@@ -1,0 +1,128 @@
+/* Reset, document defaults, typography scale and layout primitives. */
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html, body, #root { height: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: var(--text-body);
+  line-height: var(--leading-normal);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "kern", "liga", "cv05", "ss03";
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: break-word;
+}
+
+h1, h2, h3, h4, p, figure, ul, ol { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+button, input, select, textarea { font: inherit; color: inherit; }
+a { color: inherit; }
+
+::selection { background: var(--accent-dim); color: var(--text); }
+
+/* A visible, high-contrast focus ring everywhere. Keyboard users are not a
+ * degraded mode of the product. */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--r-sm);
+}
+
+/* Motion communicates state. When it isn't wanted, none of it is load-bearing. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Scrollbars, quietened. */
+* { scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: var(--r-pill);
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+*::-webkit-scrollbar-track { background: transparent; }
+
+/* ------------------------------------------------------------------ type */
+
+.display {
+  font-size: var(--text-display);
+  line-height: var(--leading-tight);
+  letter-spacing: -0.028em;
+  font-weight: 600;
+}
+
+.title {
+  font-size: var(--text-title);
+  line-height: var(--leading-tight);
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+
+.lead {
+  font-size: var(--text-lead);
+  line-height: var(--leading-snug);
+  letter-spacing: -0.012em;
+  font-weight: 550;
+}
+
+.body { font-size: var(--text-body); color: var(--text-2); }
+.sm { font-size: var(--text-sm); }
+.meta { font-size: var(--text-meta); color: var(--text-3); }
+.micro { font-size: var(--text-micro); color: var(--text-3); }
+
+.eyebrow {
+  font-size: var(--text-micro);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.mono { font-family: var(--mono); font-size: var(--text-micro); }
+.dim { color: var(--text-2); }
+.dimmer { color: var(--text-3); }
+.strong { color: var(--text); font-weight: 550; }
+.nowrap { white-space: nowrap; }
+.tnum { font-variant-numeric: tabular-nums; }
+
+/* ---------------------------------------------------------------- layout */
+
+.row { display: flex; align-items: center; gap: var(--s2); }
+.row-top { display: flex; align-items: flex-start; gap: var(--s3); }
+.between { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); }
+.between-top { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--s4); }
+.wrap { flex-wrap: wrap; }
+.grow { flex: 1; min-width: 0; }
+
+.stack { display: flex; flex-direction: column; }
+.stack-1 { gap: var(--s1); }
+.stack-2 { gap: var(--s2); }
+.stack-3 { gap: var(--s3); }
+.stack-4 { gap: var(--s4); }
+.stack-5 { gap: var(--s5); }
+.stack-6 { gap: var(--s6); }
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
